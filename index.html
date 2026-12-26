@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brandon and Ashley</title>
+  <meta name="description" content="A note for our family far away, and one quick question.">
+  <meta property="og:title" content="Brandon and Ashley">
+  <meta property="og:description" content="A note for our family far away, and one quick question.">
+  <!-- Asks search engines not to list this site -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f6f0e4">
+  <link rel="icon" href="images/seal.webp" type="image/webp">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+  <!-- ENVELOPE: covers the screen until the seal is pressed -->
+  <div class="envelope" id="envelope">
+    <div class="env-body">
+      <div class="env-piece env-sides"><span class="paper left"></span><span class="paper right"></span></div>
+      <div class="env-piece env-bottom"><span class="paper"></span></div>
+    </div>
+    <div class="env-flap" id="flap">
+      <div class="env-piece env-top"><span class="paper"></span></div>
+      <button class="seal" id="seal" type="button" aria-label="Open the envelope from Brandon and Ashley">
+        <img src="images/seal.webp" alt="" width="820" height="820">
+      </button>
+    </div>
+    <p class="env-hint" aria-hidden="true">Press the seal to open</p>
+  </div>
+
+  <main id="main">
+
+    <!-- LANDING PHOTOS: the list is in photos.js -->
+    <header class="hero">
+      <div class="hero-photos" id="photos"><img class="current" src="images/us.jpg" alt="Brandon and Ashley"></div>
+      <div class="hero-text">
+          <h1 id="names" tabindex="-1"><span>Brandon and Ashley</span> <span>are getting married</span></h1>
+        <p>Around September 2028, in the Spokane area of Washington</p>
+        <div class="photo-controls" id="photo-controls" hidden>
+          <span id="photo-dots"></span>
+          <button type="button" id="photo-pause" aria-label="Pause the photos"></button>
+        </div>
+      </div>
+    </header>
+
+    <!-- THE NOTE -->
+    <section class="note" aria-labelledby="note-title">
+      <div class="measure">
+        <p>We’re getting married! It will be a ceremony and reception in the Spokane area of Washington, in the United States, roughly September 2028.</p>
+        <p>We understand that it is far away, and not everyone has the means fiancially or physically to travel or just don't desire to, won’t be hurt if you can’t.</p>
+        <p>Once we’re married, we’ll host a get-together in Australia so we can celebrate with you there.</p>
+        <p>If you’re thinking of bringing little ones, please note that the wedding is for ages 8 and over, so we won’t be able to include children under 8.</p>
+        <p>This isn’t the invitation. We’d just love an early idea of who might come, so if you have a minute, let us know below. You can change your mind later.</p>
+        <p class="signed">Brandon and Ashley</p>
+      </div>
+      <!-- The painting: blue sky into the swans on the lake -->
+      <img class="painting" src="images/swans.webp" alt="A painting of two swans on a lake under a blue sky" width="2400" height="1600">
+    </section>
+
+    <!-- THE QUESTION -->
+    <section class="ask" aria-labelledby="ask-title">
+      <div class="measure" id="question">
+        <h2 id="ask-title" tabindex="-1">How likely are you to make it to the wedding?</h2>
+
+        <div class="tiers" role="group" aria-labelledby="ask-title">
+          <button type="button" class="tier t1" data-answer="Absolutely" aria-pressed="false">Absolutely</button>
+          <button type="button" class="tier t2" data-answer="Most likely" aria-pressed="false">Most likely</button>
+          <button type="button" class="tier t4" data-answer="Most likely not" aria-pressed="false">Most likely not</button>
+          <button type="button" class="tier t5" data-answer="Absolutely not" aria-pressed="false">Absolutely not</button>
+        </div>
+
+        <div class="reveal" id="reveal" inert>
+          <div class="reveal-inner">
+            <form id="form" novalidate>
+              <h3 id="form-title" aria-live="polite"></h3>
+              <p id="form-intro"></p>
+
+              <div class="field">
+                <label for="name">Your name <span class="opt" id="name-opt">(optional)</span></label>
+                <input id="name" name="name" type="text" autocomplete="name" maxlength="100" aria-describedby="name-help name-error">
+                <p class="help" id="name-help">Just the person filling this out.</p>
+                <p class="error" id="name-error" role="alert"></p>
+              </div>
+
+              <div class="field" id="party-field">
+                <label for="party">How many in your party are likely to attend?</label>
+                <div class="stepper">
+                  <button type="button" id="less" aria-label="One fewer">−</button>
+                  <input id="party" name="party" type="number" inputmode="numeric" min="1" max="20" value="1" aria-describedby="party-help party-error">
+                  <button type="button" id="more" aria-label="One more">+</button>
+                </div>
+                <p class="help" id="party-help">Count yourself too. Children need to be 8 or older.</p>
+                <p class="error" id="party-error" role="alert"></p>
+              </div>
+
+              <div class="field">
+                <label for="email">Email <span class="opt">(optional)</span></label>
+                <input id="email" name="email" type="email" autocomplete="email" maxlength="200" aria-describedby="email-help email-error">
+                <p class="help" id="email-help"></p>
+                <p class="error" id="email-error" role="alert"></p>
+              </div>
+
+              <div class="field">
+                <label for="message">Anything you’d like to tell us? <span class="opt">(optional)</span></label>
+                <textarea id="message" name="message" rows="4" maxlength="1000"></textarea>
+              </div>
+
+              <!-- Hidden from people; catches spam bots -->
+              <div class="trap" aria-hidden="true"><label>Leave empty <input id="website" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+              <button class="send" id="send" type="submit">Send my answer</button>
+              <p class="error" id="send-error" role="alert"></p>
+              <p class="preview-note" hidden>Preview mode: answers aren’t being saved yet. Add your Google Sheet link in config.js.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="measure thanks" id="thanks" hidden>
+        <img src="images/seal.webp" alt="" width="820" height="820">
+        <h2 id="thanks-title" tabindex="-1"></h2>
+        <p id="thanks-text"></p>
+        <div class="thanks-actions">
+          <button type="button" id="change">Change my answer</button>
+          <button type="button" id="another">Answer for someone else</button>
+        </div>
+        <p class="preview-note" hidden>Preview mode: this answer wasn’t saved. Add your Google Sheet link in config.js.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="photos.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

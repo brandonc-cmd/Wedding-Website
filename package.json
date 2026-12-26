@@ -1,0 +1,7 @@
+{
+  "name": "wedding-website",
+  "private": true,
+  "scripts": {
+    "dev": "node dev.js"
+  }
+}
